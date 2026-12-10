@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+
+# /usr/bin/timeout exits with 124 when it has stopped the command
+exit 124
