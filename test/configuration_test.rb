@@ -17,8 +17,10 @@ module ToolingInvoker
       assert_equal "3GB", config.max_memory_for_tool("foobar")
       assert_equal "internal", config.network_for_tool("elixir-test-runner")
       assert_equal "none", config.network_for_tool("foobar")
-      assert_equal 20, config.timeout_for_tool("foobar")
-      assert_equal 6, config.timeout_for_tool("ruby-test-runner")
+      assert_equal 20, config.timeout_for_tool("foobar", "bob")
+      assert_equal 6, config.timeout_for_tool("ruby-test-runner", "bob")
+      assert_equal 10, config.timeout_for_tool("ruby-test-runner", "parallel-letter-frequency")
+      assert_equal 20, config.timeout_for_tool("ruby-analyzer", "parallel-letter-frequency")
       assert_equal "production", config.image_tag
     end
 

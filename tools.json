@@ -18,7 +18,10 @@
   "ruby_test_runner": {
     "network": "none",
     "max_memory": "1GB",
-    "timeout": 6
+    "timeout": 6,
+    "exercise_timeouts": {
+      "parallel-letter-frequency": 10
+    }
   },
   "clojurescript_test_runner": {
     "network": "none",

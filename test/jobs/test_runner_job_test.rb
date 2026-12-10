@@ -28,5 +28,15 @@ module ToolingInvoker::Jobs
       assert_empty job.optional_filepaths
       assert_equal "/opt/test-runner", job.working_directory
     end
+
+    def test_timeout_s_uses_the_exercise_timeout
+      job = TestRunnerJob.new("213", SecureRandom.uuid, "ruby", "parallel-letter-frequency", {}, "v3")
+      assert_equal 10, job.timeout_s
+    end
+
+    def test_timeout_s_falls_back_to_the_tool_timeout
+      job = TestRunnerJob.new("213", SecureRandom.uuid, "ruby", "bob", {}, "v3")
+      assert_equal 6, job.timeout_s
+    end
   end
 end

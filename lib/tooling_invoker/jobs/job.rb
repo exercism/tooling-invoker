@@ -48,10 +48,11 @@ module ToolingInvoker
         "#{language}-#{type}"
       end
 
-      # A job can be given its own time limit. Otherwise it gets its tool's.
+      # A job can be given its own time limit. Otherwise it gets the limit
+      # set for its exercise in tools.json, or else its tool's.
       memoize
       def timeout_s
-        @custom_timeout_s || Configuration.instance.timeout_for_tool(tool)
+        @custom_timeout_s || Configuration.instance.timeout_for_tool(tool, exercise)
       end
 
       def succeeded!

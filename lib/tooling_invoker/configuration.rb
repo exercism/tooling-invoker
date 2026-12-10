@@ -43,8 +43,9 @@ module ToolingInvoker
       tool_setting(tool, "network", "none")
     end
 
-    def timeout_for_tool(tool)
-      tool_setting(tool, "timeout", 20).to_i
+    def timeout_for_tool(tool, exercise)
+      exercise_timeout = tool_setting(tool, "exercise_timeouts", {})[exercise]
+      (exercise_timeout || tool_setting(tool, "timeout", 20)).to_i
     end
 
     private
