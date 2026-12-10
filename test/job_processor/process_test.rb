@@ -187,6 +187,56 @@ module ToolingInvoker
         end
       end
 
+      def test_timeout_exit_status
+        job = Jobs::TestRunnerJob.new(
+          SecureRandom.hex,
+          SecureRandom.hex,
+          "ruby",
+          "bob",
+          { 'submission_filepaths' => [] },
+          "v1"
+        )
+
+        begin
+          ExecDocker.any_instance.stubs(docker_run_command: "#{__dir__}/../bin/timed_out")
+
+          ProcessJob.(job)
+
+          assert_equal 408, job.status
+          assert_equal "Timed out. Exit status: 124", job.exception[:message]
+          assert_empty job.output
+        ensure
+          FileUtils.rm_rf(job.dir)
+        end
+      end
+
+      def test_timeout_exit_status_with_required_files_present
+        results = '{"happy": "people"}'
+
+        job = Jobs::TestRunnerJob.new(
+          SecureRandom.hex,
+          SecureRandom.hex,
+          "ruby",
+          "bob",
+          { 'submission_filepaths' => [] },
+          "v1"
+        )
+
+        FileUtils.mkdir_p(job.source_code_dir)
+        File.write("#{job.source_code_dir}/#{job.output_filepaths[0]}", results)
+
+        begin
+          ExecDocker.any_instance.stubs(docker_run_command: "#{__dir__}/../bin/timed_out")
+
+          ProcessJob.(job)
+
+          assert_equal 200, job.status
+          assert_equal({ "results.json" => results }, job.output)
+        ensure
+          FileUtils.rm_rf(job.dir)
+        end
+      end
+
       def test_timeout_with_required_files_present
         results = '{"happy": "people"}'
 

@@ -9,6 +9,10 @@ module ToolingInvoker
       ONE_MEGABYTE_IN_BYTES = 1_024 * 1_024
       MAX_BLOCKS = ONE_MEGABYTE_IN_BYTES.to_f / BLOCK_SIZE
 
+      # /usr/bin/timeout exits with this status when it has had to stop the
+      # command with SIGTERM.
+      TIMEOUT_EXIT_STATUS = 124
+
       def initialize(job)
         @job = job
         @container_label = "exercism-#{job.id}-#{SecureRandom.hex}"
@@ -112,6 +116,8 @@ module ToolingInvoker
 
           if wait_thr.value&.exitstatus == 0
             job.succeeded!
+          elsif wait_thr.value&.exitstatus == TIMEOUT_EXIT_STATUS
+            job.timed_out!("Exit status: #{TIMEOUT_EXIT_STATUS}")
           elsif wait_thr.value.termsig == 9
             job.timed_out!("Termsig 9")
           else
