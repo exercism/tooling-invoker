@@ -2,7 +2,7 @@
 ## Stage 1 ##
 #############
 FROM exercism/setup as common
-FROM ruby:3.2.1-alpine3.12 as gembuilder
+FROM ruby:3.4.4-alpine3.22 as gembuilder
 
 RUN apk add --no-cache --update build-base cmake openssl-dev
 
@@ -15,7 +15,7 @@ RUN gem install bundler:2.4.12 && \
 #############
 ## Stage 2 ##
 #############
-FROM ruby:3.2.1-alpine3.12
+FROM ruby:3.4.4-alpine3.22
 
 RUN apk add --no-cache --update git bash docker
 
